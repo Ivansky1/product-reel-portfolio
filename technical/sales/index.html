@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Test a Gumroad sales import, replay, refund and recovery against a simulated Airtable ledger. All records are fictional.">
+<title>Gumroad to Airtable · Sales sync demo</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.5 system-ui,sans-serif;color:#142a27;background:#f4f6f1;font-variant-numeric:tabular-nums}
+body{margin:0}main{max-width:1060px;margin:auto;padding:24px clamp(18px,4vw,48px) 50px}
+header,.top,.actions,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font-weight:680;letter-spacing:-.02em;padding-bottom:18px;border-bottom:1px solid #c9d4cd}
+header span{font-size:.77rem;letter-spacing:.07em;color:#37685d;text-transform:uppercase}
+h1{font-size:clamp(2rem,4.7vw,3.8rem);line-height:1.04;letter-spacing:-.056em;margin:36px 0 14px;font-weight:650}
+h1 span{color:#08745a;font-weight:400}p{margin:0;max-width:72ch;color:#46605c}
+.actions{justify-content:flex-start;gap:8px;margin:26px 0 16px}
+button{font:600 .94rem/1.35 system-ui;color:#183d36;background:white;min-height:44px;border:1px solid #b8c9c1;padding:10px 15px;border-radius:8px;cursor:pointer}
+button:first-child{background:#05624e;color:white;border-color:#05624e}
+button:disabled{opacity:.52;cursor:default}
+button:enabled:hover{box-shadow:0 2px 6px #143d3426;border-color:#105144}
+button:focus-visible,summary:focus-visible{outline:3px solid #bd6200;outline-offset:3px}
+#clear{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.note{min-height:3.3em;font-size:.96rem;color:#175a4b;font-weight:550;margin-bottom:12px}
+article{background:white;border:1px solid #d5dfd9;border-radius:15px;overflow:hidden;box-shadow:0 6px 24px #172f2507}
+.top{padding:18px 22px;gap:6px}h2{font-size:1.15rem;letter-spacing:-.025em;margin:0}
+#summary{display:flex;flex-wrap:wrap;gap:5px 16px;color:#405c55;font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.91rem;text-align:left}th,td{padding:15px 14px;border-top:1px solid #e3ebe5;white-space:nowrap}th:first-child,td:first-child{padding-left:22px}
+th{color:#49645d;font-weight:550;font-size:.8rem;background:#f3f7f5}td:first-child,td:nth-child(3){font-family:ui-monospace,Consolas,monospace}
+td span{border-radius:5px;padding:4px 8px;font-size:.81rem;font-weight:600;background:#def6e9;color:#126346}
+td span.refund{background:#ffead9;color:#924500}
+#empty{text-align:center;padding:35px;font:inherit;color:#547269}
+details{margin:25px 0;border-bottom:1px solid #ced8d3;padding-bottom:16px}
+summary{cursor:pointer;font-weight:620}details p{font-size:.94rem;margin:10px 0}
+pre{background:#142a27;color:#effbf5;padding:16px;border-radius:8px;overflow:auto;line-height:1.5;font-size:.85rem}
+footer{font-size:.85rem;color:#526962}
+@media(max-width:860px){table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #dee7e1;gap:13px 10px;padding:15px 20px}td,td:first-child{border:0;display:block;padding:0;white-space:normal;overflow-wrap:anywhere}td[data-title]:before{display:block;content:attr(data-title);font:500 .75rem system-ui;color:#5a726c;margin-bottom:5px}#empty{grid-column:span 2}.top{align-items:flex-start;flex-direction:column}.note{min-height:0}}
+@media(max-width:500px){button{font-size:.83rem;padding:10px 12px}.actions{display:grid;grid-template-columns:1fr 1fr}.actions button:first-child{grid-column:span 2}#clear{grid-column:span 2}td{font-size:.86rem}header{font-size:.92rem}header span{font-size:.7rem}}
+</style>
+</head>
+<body>
+<main>
+<header>Ivansky &nbsp; / &nbsp; Workflow demo <span>Simulated data only</span></header>
+<h1>Gumroad <span>→</span> Airtable</h1>
+<p>Two purchases share an email address. Replay the import to see why the sale ID is the right key. Everything runs in this browser using fictional orders. No store or Airtable account is connected.</p>
+<div class="actions">
+  <button id="sync">Replay import</button>
+  <button id="refund">Refund S-102</button>
+  <button id="miss">Simulate missed sale</button>
+  <button id="repair">Reconcile</button>
+  <button id="csv">Export CSV</button>
+  <button id="clear">Reset</button>
+</div>
+<p class="note" role="status" id="status"></p>
+<article>
+  <div class="top"><h2>Sales ledger</h2><div id="summary"></div></div>
+  <table aria-label="Simulated Airtable sales"><thead><tr><th>Sale ID</th><th>Customer</th><th>Product ID</th><th>Sale date (UTC)</th><th>Amount</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+</article>
+<details><summary>Inspect the source records and checks</summary>
+<p>Each import matches on sale ID. A new sale creates a row. A full refund updates the existing row and preserves the original amount. Reconciliation compares the ledger against the source, including sales missed during delivery.</p>
+<p>Amounts use integer US cents. The displayed total excludes fully refunded orders and does not subtract taxes or platform fees. This example covers one currency and full refunds only.</p>
+<pre id="source"></pre></details>
+<footer><span>Independent prototype · Built with Codex assistance</span><span>No credentials or tracking</span></footer>
+</main>
+<script src="demo.js"></script>
+</body>
+</html>
