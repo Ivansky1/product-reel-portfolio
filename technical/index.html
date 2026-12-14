@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Star Drop &amp; Three Ribbons · Ivansky</title>
-  <meta name="description" content="Two Blender studies in rigid-body simulation and Grease Pencil mesh generation.">
+  <title>Star Drop, Four Towers &amp; Three Ribbons · Ivansky</title>
+  <meta name="description" content="Blender studies in rigid-body simulation and Grease Pencil mesh generation, from a single stroke to 1,024 falling blocks.">
   <style>
     :root{color-scheme:dark; background:#0b0e14; color:#f4f6fb; font:16px/1.53 system-ui,sans-serif}
     *{box-sizing:border-box}
@@ -51,16 +51,32 @@
       </figure>
     </div>
   </section>
+  <section id="four-towers" class="test">
+    <div>
+      <div class="kicker">02 &nbsp; Four staggered impacts</div>
+      <h2>Four Towers</h2>
+      <p>Four spheres strike at 14-frame intervals as the camera rises above the platform. The 1,024 blocks share just eight meshes. Each has its own box collider.</p>
+      <p>After reopening the Blender scene, a Python check compared every block’s position and orientation against the original simulation. All 1,024 matched at each of seven sampled frames.</p>
+    </div>
+    <figure>
+      <video aria-label="Four towers collapsing in sequence" width="1600" height="900" controls playsinline muted loop preload="none" poster="four-towers.jpg" src="four-towers.mp4"></video>
+      <figcaption>Cycles &nbsp; / &nbsp; <a href="four-towers.mp4">Open MP4</a></figcaption>
+    </figure>
+  </section>
   <section id="ribbons" class="test">
     <figure>
       <video aria-label="Three animated Grease Pencil strokes converted to meshes" width="1280" height="720" controls playsinline muted loop preload="none" poster="ribbons.jpg" src="ribbons.mp4"></video>
       <figcaption>Grease Pencil &nbsp; / &nbsp; <a href="ribbons.mp4">Open MP4</a></figcaption>
     </figure>
     <div>
-      <div class="kicker">02 &nbsp; Python &amp; Geometry Nodes</div>
+      <div class="kicker">03 &nbsp; Python &amp; Geometry Nodes</div>
       <h2>Three Ribbons</h2>
       <p>Two drawings have different stroke orders and point counts. One stroke runs backwards. A Python script matches the IDs, checks the endpoints and samples each path at 17 evenly spaced positions.</p>
       <p>Geometry Nodes builds three capped tubes. The mesh keeps 408 vertices and 390 faces across all 21 source frames.</p>
+      <details>
+        <summary>What happens on a 180° turn?</summary>
+        <p>In a separate test, a straight stroke shrank to a point halfway through a turn. Drawing the same line backwards gave the same endpoints. Specifying both the pen direction and the signed rotation kept the line intact through both turns. The test checked 1,071 mesh ring centres.</p>
+      </details>
     </div>
   </section>
   <footer><span>Independent studies made with Blender 5.2 and Codex.</span><a href="../#summit-creek">Watch Summit Creek ↗</a></footer>
