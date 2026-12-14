@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Star Drop &amp; Three Ribbons · Ivansky</title>
+  <meta name="description" content="Two Blender studies in rigid-body simulation and Grease Pencil mesh generation.">
+  <style>
+    :root{color-scheme:dark; background:#0b0e14; color:#f4f6fb; font:16px/1.53 system-ui,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0}
+    main{max-width:1180px; margin:auto; padding:0 clamp(20px,5vw,58px)}
+    nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    nav,footer{padding:21px 0;font-size:.94rem}
+    nav{border-bottom:1px solid #303541}
+    nav strong{letter-spacing:.1em}
+    a{color:#a7e4ff;text-underline-offset:.25em}
+    a:hover{color:white}
+    a:focus-visible,video:focus-visible{outline:2px solid #a7e4ff; outline-offset:3px}
+    section{padding:clamp(34px,5vw,60px) 0;border-bottom:1px solid #303541}
+    h1,h2{font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.04;letter-spacing:-.05em;margin:0;font-weight:600}
+    .kicker,figcaption{color:#b4c3d6;font:500 .78rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase}
+    .kicker{margin:0 0 12px;color:#90dbfd}
+    p{margin:17px 0 24px;color:#c4cbd7;max-width:68ch;font-size:clamp(1rem,1.6vw,1.13rem)}
+    .films,.test{display:grid;grid-template-columns:256fr 81fr;align-items:start;gap:clamp(14px,2vw,24px)}
+    .test{grid-template-columns: 1.24fr 1fr;align-items:center;gap:clamp(24px,4vw,48px)}
+    .test h2{font-size:clamp(2rem,4.3vw,3.8rem)}
+    figure{margin:0;min-width:0}
+    video{display:block;width:100%;height:auto;background:#111626;border-radius:8px}
+    figcaption{margin-top:11px}
+    .test p:last-child{margin-bottom:0}
+    footer{padding-bottom:42px;color:#adb9ca}
+    @media(max-width:730px){.test,.films{grid-template-columns:1fr}.films figure+figure{margin-top:15px;width:min(78%,325px);justify-self:center}.test figure{order:2}.test p{margin:14px 0}.row{gap:7px}footer{font-size:.85rem}}
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="Portfolio"><strong>IVANSKY</strong><a href="../">Product films ↗</a></nav>
+  <section id="star-drop">
+    <div class="kicker">01 &nbsp; Rigid-body simulation</div>
+    <div class="row"><h1>Star Drop</h1><a href="#ribbons">Skip to Three Ribbons ↓</a></div>
+    <p>A keyframed ball strikes a tower of 256 blocks. Blender calculates how each block tumbles, bounces and settles. Both cameras use the same baked simulation, so the impacts match frame for frame.</p>
+    <div class="films">
+      <figure>
+        <video aria-label="Wide shot of Star Drop" width="1280" height="720" controls playsinline muted loop preload="none" poster="star-drop-wide.jpg" src="star-drop-wide.mp4"></video>
+        <figcaption>16:9 &nbsp; / &nbsp; <a href="star-drop-wide.mp4">Wide MP4</a></figcaption>
+      </figure>
+      <figure>
+        <video aria-label="Vertical shot of Star Drop" width="810" height="1440" controls playsinline muted loop preload="none" poster="star-drop.jpg" src="star-drop.mp4"></video>
+        <figcaption>9:16 &nbsp; / &nbsp; <a href="star-drop.mp4">Vertical MP4</a></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="ribbons" class="test">
+    <figure>
+      <video aria-label="Three animated Grease Pencil strokes converted to meshes" width="1280" height="720" controls playsinline muted loop preload="none" poster="ribbons.jpg" src="ribbons.mp4"></video>
+      <figcaption>Grease Pencil &nbsp; / &nbsp; <a href="ribbons.mp4">Open MP4</a></figcaption>
+    </figure>
+    <div>
+      <div class="kicker">02 &nbsp; Python &amp; Geometry Nodes</div>
+      <h2>Three Ribbons</h2>
+      <p>Two drawings have different stroke orders and point counts. One stroke runs backwards. A Python script matches the IDs, checks the endpoints and samples each path at 17 evenly spaced positions.</p>
+      <p>Geometry Nodes builds three capped tubes. The mesh keeps 408 vertices and 390 faces across all 21 source frames.</p>
+    </div>
+  </section>
+  <footer><span>Independent studies made with Blender 5.2 and Codex.</span><a href="../#summit-creek">Watch Summit Creek ↗</a></footer>
+</main>
+</body>
+</html>
